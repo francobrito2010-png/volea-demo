@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Volea — Club de tenis y pádel</title>
+<meta name="description" content="Elige pista, elige hora y juega. Seis pistas de pádel y cuatro de tenis. Web de demostración de Franco Brito.">
+<meta name="author" content="Franco Brito">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#d0d0d0">
+<meta property="og:title" content="Volea — Club de tenis y pádel">
+<meta property="og:description" content="Elige pista, elige hora y juega.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://francobrito2010-png.github.io/volea-demo/img/og.jpg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; base-uri 'self'; form-action 'none'">
+<script src="js/frame-guard.js"></script>
+<meta property="og:url" content="https://francobrito2010-png.github.io/volea-demo/">
+<link rel="canonical" href="https://francobrito2010-png.github.io/volea-demo/">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,400..900&family=Inter+Tight:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="css/premium.css">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/pt.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/premium.js" defer></script>
+</head>
+<body class="rp" data-dep="tenis">
+<a class="saltar" href="#reservar" data-t>Ir a reservar</a>
+
+<header class="top">
+  <a class="rp-logo" href="#inicio" data-rp-monta aria-label="Volea, inicio">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" aria-hidden="true"><path d="M3.6 7.5 9.6 20"/><path d="M20.4 7.5 14.4 20"/><circle cx="12" cy="5.5" r="3" fill="#dcf03c" stroke="none"/></svg>Volea</a>
+  <nav class="top__nav" aria-label="Principal"><a href="#pistas" data-t>Pistas</a><a href="#clases" data-t>Clases</a><a href="#precios" data-t>Precios</a></nav>
+  <div class="top__der">
+    <button class="idioma" id="idioma" type="button" lang="pt" aria-label="Mudar para português">PT</button>
+    <a class="rp-pill rp-pill--fuerte" href="#reservar"><span data-t>Reservar</span><i data-rp-icon="diagonal"></i></a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="hero__fotos" aria-hidden="true">
+    <img data-deporte="tenis" src="img/tenis.webp" srcset="img/tenis-s.webp 820w, img/tenis.webp 1536w" sizes="(max-width:820px) 100vw, 1300px" width="1536" height="1024" alt="" fetchpriority="high">
+    <img data-deporte="padel" src="img/padel.webp" srcset="img/padel-s.webp 820w, img/padel.webp 1536w" sizes="(max-width:820px) 100vw, 1300px" width="1536" height="1024" alt="">
+  </div>
+  <div class="hero__txt">
+    <h1 class="rp-h1 rp-dos"><span data-t>Elige pista.</span><br><b data-t>Juega hoy.</b></h1>
+    <p class="rp-p" data-t>Seis pistas de pádel y cuatro de tenis, listas para reservar en segundos.</p>
+  </div>
+  <div class="rp-cristal hero__tarjeta">
+    <div class="rp-fila"><span><span data-t>Próxima libre</span><br><b class="js-pista-prox"></b></span><a class="rp-ico-btn" href="#reservar" data-prox aria-label="Reservar la próxima pista libre" data-tl><i data-rp-icon="diagonal"></i></a></div>
+    <div><div class="rp-num rp-puntos js-hora-prox"></div><span class="js-dia-prox"></span></div>
+  </div>
+  <div class="hero__seg"><div class="rp-cristal rp-dock" data-rp-dock data-seg role="group" aria-label="Deporte" data-tl>
+    <button type="button" data-d="tenis" aria-current="true" data-t>Tenis</button><button type="button" data-d="padel" data-t>Pádel</button>
+  </div></div>
+</section>
+
+<section class="pistas w" id="pistas">
+  <div class="pistas__cab">
+    <h2 class="rp-h2 rp-dos"><span data-t>Mira la pista</span> <b data-t>de cerca.</b></h2>
+    <div class="rp-cristal rp-dock" data-rp-dock data-seg role="group" aria-label="Deporte" data-tl>
+      <button type="button" data-d="tenis" aria-current="true" data-t>Tenis</button><button type="button" data-d="padel" data-t>Pádel</button>
+    </div>
+  </div>
+  <div class="maqueta">
+    <div class="maqueta__foto" data-deporte="tenis" data-rp-lupa="2.3" data-d="190" data-x=".553" data-y=".4"><img src="img/pista-tenis.webp" width="1536" height="1024" loading="lazy" alt="Pista de tenis vista desde arriba, con sus líneas y la red" data-ta></div>
+    <div class="maqueta__foto" data-deporte="padel" data-rp-lupa="2.3" data-d="190" data-x=".56" data-y=".48"><img src="img/pista-padel.webp" width="1536" height="1024" loading="lazy" alt="Pista de pádel vista desde arriba, con paredes de cristal, malla y red" data-ta></div>
+  </div>
+  <div class="ficha">
+    <div class="ficha__zonas" id="zonas" role="group" aria-label="Zonas de la pista" data-tl></div>
+    <div class="ficha__dato" aria-live="polite"><div class="rp-num" id="z-num"></div><p class="rp-p" id="z-txt"></p></div>
+  </div>
+</section>
+
+<section class="reserva" id="reservar">
+  <div class="w reserva__in">
+    <div class="reserva__izq">
+      <h2 class="rp-h2 rp-dos"><span data-t>Tu partido,</span> <b data-t>en tres toques.</b></h2>
+      <div class="paso"><h3 class="rp-h3" data-t>Deporte</h3>
+        <div class="rp-dock seg-plano" data-rp-dock data-seg role="group" aria-label="Deporte" data-tl><button type="button" data-d="tenis" aria-current="true" data-t>Tenis</button><button type="button" data-d="padel" data-t>Pádel</button></div></div>
+      <div class="paso"><h3 class="rp-h3" data-t>Día</h3><div class="dias" id="dias" role="group" aria-label="Día" data-tl></div></div>
+      <div class="paso"><div class="rp-fila"><h3 class="rp-h3" data-t>Hora</h3><span class="rp-mini" data-t>Los puntos son pistas libres</span></div><div class="horas" id="horas" role="group" aria-label="Hora" data-tl></div></div>
+    </div>
+    <div class="movil" id="movil">
+      <img src="img/movil.webp" width="1024" height="1536" loading="lazy" alt="">
+      <div class="pantalla" data-tema="oscuro">
+        <div class="pantalla__in" id="p-reserva">
+          <div class="rp-fila"><span id="p-dep"></span><span id="p-pista"></span></div>
+          <div><div class="rp-num rp-puntos" id="p-hora"></div><p id="p-dia"></p></div>
+          <div class="rp-fila p-precio"><span id="p-dur"></span><span id="p-precio"></span></div>
+          <button class="bola" id="bola" type="button" aria-describedby="p-ayuda"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><circle class="bola__p" cx="60" cy="60" r="56" pathLength="1"/></svg><img src="img/pelota.webp" width="360" height="360" alt="Confirmar reserva" data-ta draggable="false"></button>
+          <p class="p-ayuda" id="p-ayuda" data-t>Mantén pulsada la pelota</p>
+        </div>
+        <div class="pantalla__in" id="p-lista" hidden>
+          <div class="rp-ico-btn"><i data-rp-icon="check"></i></div>
+          <div><h3 class="rp-h2" id="p-ok" tabindex="-1" data-t>Nos vemos en la pista</h3><p id="p-res"></p></div>
+          <p class="p-ayuda" data-t>Es una demo: no se ha reservado nada.</p>
+          <a class="rp-pill" id="p-wa" target="_blank" rel="noopener"><span data-t>Avisar a tu grupo</span></a>
+          <button class="p-otra" id="p-otra" type="button" data-t>Elegir otra hora</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="noche" data-tema="oscuro" id="noche">
+  <img src="img/noche.webp" srcset="img/noche-s.webp 820w, img/noche.webp 1536w" sizes="100vw" width="1536" height="1024" loading="lazy" alt="Dos jugadores de pádel de noche, vistos a través del cristal de la pista" data-ta>
+  <div class="noche__txt">
+    <h2 class="rp-h1 rp-dos"><span data-t>Sales tarde.</span><br><b data-t>Llegas a tiempo.</b></h2>
+    <p class="rp-p" data-t>Las diez pistas tienen luz. El último turno termina a las once de la noche.</p>
+    <div class="rp-num rp-puntos noche__h">23:00</div>
+  </div>
+</section>
+
+<section class="w clases" id="clases">
+  <h2 class="rp-h2 rp-dos"><span data-t>Aprende con alguien</span> <b data-t>que te mira jugar.</b></h2>
+  <div class="coaches">
+    <article data-rp-entra><img src="img/coach-1.webp" width="900" height="1125" loading="lazy" alt="Entrenador de tenis con la raqueta al hombro" data-ta><div class="rp-cristal"><h3 class="rp-h3">Andrés Vega</h3><p data-t>Tenis. Técnica y competición.</p></div></article>
+    <article data-rp-entra=".08"><img src="img/coach-2.webp" width="900" height="1125" loading="lazy" alt="Entrenadora de pádel con pala y pelota" data-ta><div class="rp-cristal"><h3 class="rp-h3">Lucía Prado</h3><p data-t>Pádel. Paredes, táctica y parejas.</p></div></article>
+    <article data-rp-entra=".16"><img src="img/coach-3.webp" width="900" height="1125" loading="lazy" alt="Entrenador con una pelota en la mano" data-ta><div class="rp-cristal"><h3 class="rp-h3">Tomás Reis</h3><p data-t>Tu primer día, y los más pequeños.</p></div></article>
+  </div>
+</section>
+
+<section class="w precios" id="precios">
+  <div class="precios__cab"><h2 class="rp-h2 rp-dos"><span data-t>Pagas la pista.</span> <b data-t>Nada más.</b></h2><p class="rp-p" data-t>Precios de ejemplo para esta demo.</p></div>
+  <dl class="tabla">
+    <div><dt data-t>Pista de pádel</dt><dd class="rp-mini" data-t>90 minutos, hasta 4 personas</dd><dd class="rp-num">24 €</dd></div>
+    <div><dt data-t>Pista de tenis</dt><dd class="rp-mini" data-t>60 minutos, hasta 4 personas</dd><dd class="rp-num">16 €</dd></div>
+    <div><dt data-t>Clase individual</dt><dd class="rp-mini" data-t>60 minutos, pista incluida</dd><dd class="rp-num">32 €</dd></div>
+    <div><dt data-t>Clase en grupo</dt><dd class="rp-mini" data-t>60 minutos, por persona</dd><dd class="rp-num">14 €</dd></div>
+  </dl>
+</section>
+
+<section class="w dudas" id="dudas">
+  <h2 class="rp-h2" data-t>Antes de venir</h2>
+  <div>
+    <details><summary><span data-t>¿Tengo que ser socio?</span><i data-rp-icon="mas"></i></summary><p data-t>No. Cualquiera puede reservar y jugar.</p></details>
+    <details><summary><span data-t>No tengo raqueta ni pala. ¿Me dejáis una?</span><i data-rp-icon="mas"></i></summary><p data-t>Sí. Pídela en recepción al llegar y te damos una de tu nivel.</p></details>
+    <details><summary><span data-t>¿Qué pasa si llueve?</span><i data-rp-icon="mas"></i></summary><p data-t>Te avisamos y eliges otra hora sin pagar de nuevo.</p></details>
+    <details><summary><span data-t>¿Puedo cancelar?</span><i data-rp-icon="mas"></i></summary><p data-t>Sí, sin coste hasta 12 horas antes.</p></details>
+    <details id="privacidad"><summary><span data-t>¿Guardáis mis datos?</span><i data-rp-icon="mas"></i></summary><p data-t>Esta demo no guarda nada tuyo ni usa cookies. Solo recuerda el idioma en tu navegador. Las letras se cargan desde Google.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="pie" data-tema="oscuro">
+  <div class="w">
+    <div class="pie__g"><p class="rp-h2 rp-dos"><span data-t>¿Tienes un club?</span><br><b data-t>Esta web puede ser la tuya.</b></p>
+    <p class="rp-p" data-t>Volea no existe: nombre, personas, horarios y precios son inventados, y las fotos están generadas. En tu versión irán tus pistas, tu equipo, tu mapa y tu teléfono.</p></div>
+    <div class="pie__marca" aria-hidden="true">Volea</div>
+    <p class="rp-mini" data-t>Diseño y desarrollo: Franco Brito</p>
+  </div>
+</footer>
+
+<nav class="barra" aria-label="Accesos rápidos" data-tl><div class="rp-cristal rp-dock" data-rp-dock>
+  <a href="#inicio" aria-current="true" aria-label="Inicio" data-tl><i data-rp-icon="casa"></i></a>
+  <a href="#pistas" aria-label="Pistas" data-tl><i data-rp-icon="lupa"></i></a>
+  <a href="#reservar"><i data-rp-icon="calendario"></i><span data-t>Reservar</span></a>
+  <a href="#clases" aria-label="Clases" data-tl><i data-rp-icon="usuario"></i></a>
+</div></nav>
+<p class="sello">✦ Demo · Franco Brito</p>
+<noscript><p class="nojs">Activa JavaScript para elegir hora y pista.</p></noscript>
+</body>
+</html>
