@@ -22,7 +22,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,400..900&family=Inter+Tight:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="css/premium.css">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pago.css">
 <script src="js/pt.js" defer></script>
+<script src="js/codigos.js" defer></script>
+<script src="js/pago.js" defer></script>
 <script src="js/site.js" defer></script>
 <script src="js/premium.js" defer></script>
 </head>
@@ -91,19 +94,30 @@
           <div class="rp-fila"><span id="p-dep"></span><span id="p-pista"></span></div>
           <div><div class="rp-num rp-puntos" id="p-hora"></div><p id="p-dia"></p></div>
           <div class="rp-fila p-precio"><span id="p-dur"></span><span id="p-precio"></span></div>
-          <button class="bola" id="bola" type="button" aria-describedby="p-ayuda"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><circle class="bola__p" cx="60" cy="60" r="56" pathLength="1"/></svg><img src="img/pelota.webp" width="360" height="360" alt="Confirmar reserva" data-ta draggable="false"></button>
-          <p class="p-ayuda" id="p-ayuda" data-t>Mantén pulsada la pelota</p>
+          <button class="bola" id="bola" type="button" aria-describedby="p-ayuda"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><circle class="bola__p" cx="60" cy="60" r="56" pathLength="1"/></svg><img src="img/pelota.webp" width="360" height="360" alt="Reservar y pagar" data-ta draggable="false"></button>
+          <p class="p-ayuda" id="p-ayuda" data-t>Mantén pulsada la pelota para pagar</p>
         </div>
         <div class="pantalla__in" id="p-lista" hidden>
           <div class="rp-ico-btn"><i data-rp-icon="check"></i></div>
           <div><h3 class="rp-h2" id="p-ok" tabindex="-1" data-t>Nos vemos en la pista</h3><p id="p-res"></p></div>
-          <p class="p-ayuda" data-t>Es una demo: no se ha reservado nada.</p>
-          <a class="rp-pill" id="p-wa" target="_blank" rel="noopener"><span data-t>Avisar a tu grupo</span></a>
+          <p class="p-ayuda" data-t>Es una demo: no se ha cobrado ni reservado nada.</p>
+          <button class="rp-pill" id="p-cod" type="button"><span data-t>Ver mi código</span></button>
           <button class="p-otra" id="p-otra" type="button" data-t>Elegir otra hora</button>
         </div>
       </div>
     </div>
   </div>
+</section>
+
+<section class="acceso" id="acceso">
+  <div class="w acceso__txt"><h2 class="rp-h2 rp-dos"><span data-t>Pagas, te llega un código</span> <b data-t>y la puerta se abre.</b></h2>
+    <p class="rp-p" data-t>El código es tu llave: demuestra que la reserva es tuya y solo funciona a tu hora.</p>
+    <button class="rp-pill rp-pill--fuerte" id="ver-ejemplo" type="button"><span data-t>Ver un ejemplo</span><i data-rp-icon="diagonal"></i></button></div>
+  <div class="escena">
+      <img src="img/puerta.webp" width="1536" height="1024" loading="lazy" alt="Lector de códigos junto a la puerta de cristal de la pista" data-ta>
+      <div class="hoja" aria-hidden="true"><img src="img/hoja.webp" width="502" height="922" loading="lazy" alt=""></div>
+      <div class="lector"><p data-t>Acerca tu código</p></div>
+    </div>
 </section>
 
 <section class="noche" data-tema="oscuro" id="noche">
@@ -138,6 +152,7 @@
   <h2 class="rp-h2" data-t>Antes de venir</h2>
   <div>
     <details><summary><span data-t>¿Tengo que ser socio?</span><i data-rp-icon="mas"></i></summary><p data-t>No. Cualquiera puede reservar y jugar.</p></details>
+    <details><summary><span data-t>¿Cómo entro en la pista?</span><i data-rp-icon="mas"></i></summary><p data-t>Con el código que recibes al pagar. Lo acercas al lector de la puerta y se abre, desde 15 minutos antes de tu hora.</p></details>
     <details><summary><span data-t>No tengo raqueta ni pala. ¿Me dejáis una?</span><i data-rp-icon="mas"></i></summary><p data-t>Sí. Pídela en recepción al llegar y te damos una de tu nivel.</p></details>
     <details><summary><span data-t>¿Qué pasa si llueve?</span><i data-rp-icon="mas"></i></summary><p data-t>Te avisamos y eliges otra hora sin pagar de nuevo.</p></details>
     <details><summary><span data-t>¿Puedo cancelar?</span><i data-rp-icon="mas"></i></summary><p data-t>Sí, sin coste hasta 12 horas antes.</p></details>
@@ -154,6 +169,48 @@
     <p class="rp-mini" data-t>Diseño y desarrollo: Franco Brito</p>
   </div>
 </footer>
+
+<dialog class="caja" id="caja" aria-labelledby="c-tit">
+  <header class="caja__top"><span class="rp-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linecap="round"><path d="M3.6 7.5 9.6 20"/><path d="M20.4 7.5 14.4 20"/><circle cx="12" cy="5.5" r="3" fill="#dcf03c" stroke="none"/></svg>Volea Factory</span>
+    <p class="caja__demo"><span>✦ Demo · Franco Brito</span> <span data-t>No se cobra nada</span></p>
+    <button class="rp-ico-btn" id="c-cerrar" type="button" aria-label="Cerrar" data-tl><i data-rp-icon="cerrar"></i></button></header>
+  <div class="caja__pago w" id="c-pago">
+    <div class="pedido">
+      <h2 class="rp-h2 rp-dos" id="c-tit" tabindex="-1"><span data-t>Paga y</span> <b data-t>la pista es tuya.</b></h2>
+      <div class="pedido__r"><div class="rp-num rp-puntos" id="c-hora"></div><p><b id="c-pista"></b><br><span id="c-dia"></span></p></div>
+      <div class="rp-fila pedido__total"><span data-t>Total</span><span class="rp-num" id="c-total"></span></div>
+    </div>
+    <div class="cobro">
+      <fieldset><legend class="rp-h3" data-t>¿Cómo quieres pagar?</legend>
+        <label class="met"><input type="radio" name="metodo" value="visa" checked><span class="met__txt"><b>Visa</b><small data-t>Tarjeta de crédito o débito</small></span><span class="marca marca--visa" aria-hidden="true">VISA</span></label>
+        <label class="met"><input type="radio" name="metodo" value="mastercard"><span class="met__txt"><b>Mastercard</b><small data-t>Tarjeta de crédito o débito</small></span><span class="marca"><svg viewBox="0 0 38 24" aria-hidden="true"><circle cx="14" cy="12" r="9" fill="#eb001b"/><circle cx="24" cy="12" r="9" fill="#f79e1b"/><path d="M19 4.500a9 9 0 0 1 0 15 9 9 0 0 1 0-15z" fill="#ff5f00"/></svg></span></label>
+        <label class="met"><input type="radio" name="metodo" value="klarna"><span class="met__txt"><b>Klarna</b><small data-t>En 3 plazos</small></span><span class="marca marca--klarna" aria-hidden="true">Klarna</span></label>
+        <label class="met"><input type="radio" name="metodo" value="mbway"><span class="met__txt"><b>MB WAY</b><small data-t>Lo aceptas en tu móvil</small></span><span class="marca marca--mbway" aria-hidden="true">MB WAY</span></label>
+      </fieldset>
+      <div class="cobro__det" id="c-det"></div>
+      <button class="rp-pill rp-pill--fuerte cobro__ok" id="c-pagar" type="button"><span id="c-pagar-t"></span></button>
+      <p class="rp-mini" data-t>Es un ejemplo: los datos ya vienen puestos y son falsos. No hay nada que escribir.</p>
+    </div>
+  </div>
+  <div class="caja__pase" id="c-pase" hidden>
+    <div class="escena" id="escena">
+      <img src="img/puerta.webp" width="1536" height="1024" loading="lazy" alt="Lector de códigos junto a la puerta de cristal de la pista" data-ta>
+      <div class="hoja" aria-hidden="true"><img src="img/hoja.webp" width="502" height="922" loading="lazy" alt=""></div>
+      <div class="lector" id="lector" data-e="espera"><div class="lector__q" id="l-qr" aria-hidden="true"></div><i class="lector__ok" data-rp-icon="check"></i><p id="l-txt"></p></div>
+    </div>
+    <div class="pase">
+      <h2 class="rp-h2" id="c-pase-t" tabindex="-1"></h2>
+      <div class="ticket" data-tema="oscuro">
+        <div class="ticket__qr" id="t-qr"></div>
+        <div class="ticket__cod"><span data-t>Tu código</span><b class="rp-puntos" id="t-cod"></b></div>
+        <div class="ticket__d"><p><b id="t-pista"></b><br><span id="t-dia"></span></p><p><span data-t>Abre la puerta</span><br><b id="t-val"></b></p></div>
+      </div>
+      <button class="rp-pill rp-pill--acento pase__b" id="c-abrir" type="button"></button>
+      <a class="rp-pill pase__b" id="p-wa" target="_blank" rel="noopener"><span data-t>Enviar el código a tu grupo</span></a>
+    </div>
+  </div>
+  <p class="oculto" id="c-voz" role="status"></p>
+</dialog>
 
 <nav class="barra" aria-label="Accesos rápidos" data-tl><div class="rp-cristal rp-dock" data-rp-dock>
   <a href="#inicio" aria-current="true" aria-label="Inicio" data-tl><i data-rp-icon="casa"></i></a>

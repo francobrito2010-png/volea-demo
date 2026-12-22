@@ -1,0 +1,127 @@
+/* Puerta con lector: escena compartida por la sección y la caja */
+.escena { position: relative; aspect-ratio: 3/2; container-type: inline-size; overflow: hidden; mask: linear-gradient(90deg, transparent, #000 12%, #000 90%, transparent), linear-gradient(transparent, #000 9%, #000 88%, transparent); mask-composite: intersect; }
+.escena > img { width: 100%; height: 100%; }
+.hoja { position: absolute; left: 57.03%; top: 3.42%; width: 32.68%; height: 90.04%; perspective: 160cqw; perspective-origin: 20% 50%; }
+.hoja img { width: 100%; height: 100%; transform-origin: 0 50%; transition: transform 1.8s var(--rp-ease); }
+.abierta .hoja img { transform: rotateY(-68deg); }
+.lector { position: absolute; left: 30.4%; top: 27.2%; width: 20.4%; height: 45.6%; padding: 1.6cqw; border-radius: 2cqw; display: grid; place-items: center; align-content: center; gap: 1.6cqw; text-align: center; color: #fff; font-size: max(11px, 1.7cqw); line-height: 1.2; transition: background .5s; }
+.lector__q { position: relative; width: 14cqw; aspect-ratio: 1; border-radius: 1.4cqw; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); overflow: hidden; }
+.lector__q svg { display: block; width: 100%; height: 100%; background: #fff; opacity: 0; }
+.lector__q::after { content: ""; position: absolute; inset: 0; border-top: 2px solid var(--rp-accent); background: linear-gradient(rgba(220,240,60,.45), transparent 30%); animation: lee 1.8s ease-in-out infinite alternate; }
+@keyframes lee { from { transform: translateY(4%); } to { transform: translateY(92%); } }
+.lector[data-e="lee"] svg { opacity: 1; }
+.lector .lector__ok { display: none; }
+.lector[data-e="ok"] { background: var(--rp-accent); color: #141414; }
+.lector[data-e="ok"] .lector__q { display: none; }
+.lector[data-e="ok"] .lector__ok { display: block; width: 10cqw; height: 10cqw; }
+.lector__ok svg { width: 100%; height: 100%; }
+
+.acceso { position: relative; padding: 14vh 0 4vh; }
+.acceso .escena { width: min(1280px, 100%); margin: -90px auto 0; }
+.acceso__txt { position: relative; z-index: 1; }
+.acceso__txt h2 { max-width: 13em; }
+.acceso__txt .rp-p { margin: 18px 0 24px; max-width: 30ch; }
+
+/* Caja */
+html:has(.caja[open]) { overflow: hidden; }
+.caja { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden auto; overscroll-behavior: contain; background: var(--rp-bg); color: var(--rp-ink); }
+.caja[open] { animation: sube .6s var(--rp-ease); }
+@keyframes sube { from { opacity: 0; transform: translateY(40px); } }
+.caja h2:focus { outline: 0; }
+.caja__top { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 16px; padding: 14px 24px; }
+.caja__top::before { content: ""; position: absolute; inset: 0 0 -14px; z-index: -1; pointer-events: none; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent); }
+.caja__top .rp-logo { font-size: 1.45rem; }
+.caja__demo { margin-left: auto; padding: 7px 14px; border-radius: 99px; font-size: .75rem; background: #141414; color: #fff; }
+.caja__demo span + span { color: var(--rp-accent); margin-left: 6px; }
+
+/* Pago */
+.caja__pago { display: grid; grid-template-columns: 1fr minmax(0, 480px); gap: 60px; min-height: calc(100dvh - 80px); align-items: center; padding: 10px 0 40px; }
+.pedido__r { display: flex; align-items: end; gap: 26px; margin: 7vh 0 4vh; }
+.pedido__r .rp-num { font-size: clamp(4.5rem, 10vw, 9rem); }
+.pedido__r p { padding-bottom: 10px; }
+.pedido__r b, .ticket b { font-weight: 500; }
+.pedido__total { align-items: baseline; max-width: 460px; padding-top: 16px; border-top: 1px solid var(--rp-line); }
+.cobro { padding: 26px; border-radius: 40px; background: #e6e6e6; }
+.cobro fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 6px; min-width: 0; }
+.cobro legend { margin-bottom: 14px; padding: 0; }
+.met { display: flex; align-items: center; gap: 14px; min-height: 62px; padding: 8px 12px 8px 18px; border-radius: 22px; cursor: pointer; transition: background .3s; }
+.met:has(:checked) { background: #fff; }
+.met input { appearance: none; flex: none; width: 22px; height: 22px; margin: 0; border: 1.5px solid #6a6a6a; border-radius: 50%; cursor: pointer; transition: border .25s var(--rp-ease); }
+.met input:checked { border: 7px solid #141414; }
+.met__txt { flex: 1; line-height: 1.3; }
+.met b { font-weight: 500; }
+.met small { display: block; font-size: .8125rem; color: var(--rp-ink-2); }
+.marca { display: grid; place-items: center; flex: none; width: 66px; height: 40px; border-radius: 12px; background: #fff; font-weight: 700; font-size: .875rem; }
+.marca svg { width: 42px; }
+.marca--visa { color: #1a1f71; font-style: italic; font-size: 1.1rem; }
+.marca--klarna { background: #ffa8cd; color: #0b051d; }
+.marca--mbway { color: #c8102e; font-size: .8125rem; }
+.cobro__det { display: grid; align-items: center; min-height: 172px; margin: 14px 0; }
+.tarjeta { display: flex; flex-direction: column; justify-content: space-between; height: 172px; padding: 18px 22px; border-radius: 24px; color: #fff; font-size: .875rem; background: radial-gradient(90% 120% at 95% 110%, rgba(190,210,50,.6), transparent 60%), #141414; }
+.tarjeta b { font-size: 1.4rem; font-weight: 400; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.plazos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.plazos li { display: grid; gap: 4px; padding: 20px 14px; border-radius: 22px; background: #f4f4f4; font-size: .8125rem; }
+.plazos li:first-child { background: #ffa8cd; }
+.plazos b { font-size: 1.4rem; font-weight: 400; letter-spacing: -.03em; }
+.aviso { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 26px; background: #fff; box-shadow: 0 18px 40px -20px rgba(0,0,0,.4); font-size: .9375rem; line-height: 1.4; }
+.aviso img { border-radius: 12px; }
+.cobro__ok { position: relative; justify-content: center; width: 100%; min-height: 58px; overflow: hidden; font-size: 1.05rem; }
+.cobro__ok span { position: relative; }
+.cobro__ok.va::before { content: ""; position: absolute; inset: 0; background: #4d5418; transform-origin: 0 50%; animation: carga 1.7s linear both; }
+@keyframes carga { from { transform: scaleX(0); } }
+.cobro .rp-mini { margin-top: 12px; text-align: center; }
+
+/* Código y puerta */
+.caja__pase { display: grid; grid-template-columns: minmax(0, 1fr) 380px; align-items: center; gap: 20px; min-height: calc(100dvh - 80px); width: min(1440px, 100%); margin: auto; padding: 0 40px 20px 0; }
+.pase { display: grid; gap: 10px; min-width: 0; }
+.pase h2 { font-size: clamp(1.8rem, 2.6vw, 2.3rem); margin-bottom: 12px; min-height: 2.1em; display: flex; align-items: end; }
+.ticket { padding: 22px; border-radius: 40px; background: radial-gradient(90% 50% at 50% 100%, rgba(150,170,40,.45), transparent), #0a0a0a; }
+.ticket__qr { width: 200px; aspect-ratio: 1; margin: 0 auto; border-radius: 22px; overflow: hidden; background: #fff; }
+.ticket__qr svg { display: block; width: 100%; height: 100%; }
+.ticket__qr.vuela { position: fixed; z-index: 5; margin: 0; transform-origin: 0 0; }
+.ticket__cod { display: grid; justify-items: center; gap: 2px; margin: 16px 0; font-size: .875rem; }
+.ticket__cod b { font-size: 3.2rem; line-height: 1; font-weight: 800; white-space: nowrap; }
+.ticket__d { display: flex; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.2); font-size: .9375rem; line-height: 1.45; }
+.ticket__d p + p { text-align: right; }
+.pase__b { justify-content: center; min-height: 54px; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (min-width: 901px) and (max-height: 780px) {
+  .cobro__det, .tarjeta { height: 140px; min-height: 140px; }
+  .met { min-height: 54px; }
+  .cobro { padding: 20px; }
+  .ticket__qr { width: 150px; }
+  .pase h2 { min-height: 0; }
+  .pedido__r { margin: 4vh 0 3vh; }
+}
+@media (max-width: 900px) {
+  .caja__top { padding: 10px 16px; gap: 10px; }
+  .caja__top .rp-logo { font-size: 0; gap: 0; }
+  .caja__top .rp-logo svg { width: 30px; height: 30px; }
+  .caja__pago { grid-template-columns: minmax(0, 1fr); gap: 22px; align-content: start; padding-bottom: 28px; }
+  .pedido__r { margin: 16px 0 12px; gap: 18px; }
+  .pedido__r .rp-num { font-size: 4rem; }
+  .pedido__r p { padding-bottom: 2px; }
+  .pedido__total { max-width: none; padding-top: 10px; }
+  .pedido__total .rp-num { font-size: 2rem; }
+  .cobro { margin-inline: -8px; padding: 20px 14px 18px; border-radius: 34px; }
+  .cobro legend { padding-left: 6px; }
+  .cobro__ok { position: sticky; bottom: 12px; z-index: 2; }
+  /* La foto se agranda para que lector y puerta llenen la pantalla */
+  .escena, .acceso .escena { width: 157vw; margin-left: -44vw; }
+  .lector { font-size: 2.9cqw; }
+  .lector__q { width: 12.5cqw; }
+  .caja__pase { display: block; padding: 0 0 28px; overflow-x: clip; }
+  .caja .escena { margin-top: -30px; }
+  .pase { position: relative; padding: 0 16px; margin-top: -8px; }
+  .pase h2 { min-height: 0; font-size: 1.7rem; }
+  .ticket { display: grid; grid-template-columns: 120px 1fr; gap: 14px 16px; align-items: center; padding: 16px; border-radius: 34px; }
+  .ticket__qr { width: 120px; }
+  .ticket__cod { margin: 0; }
+  .ticket__cod b { font-size: 2.7rem; }
+  .ticket__d { grid-column: 1 / -1; }
+  .acceso { padding: 10vh 0 0; overflow-x: clip; }
+  .acceso .escena { margin-top: 0; }
+}
+@media (min-width: 600px) and (max-width: 900px) { .escena, .acceso .escena { width: 118vw; margin-left: -20vw; } }
+@media (prefers-reduced-motion: reduce) { .caja[open], .lector__q::after, .cobro__ok.va::before { animation: none; } .hoja img { transition: none; } }

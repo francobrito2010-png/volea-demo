@@ -68,9 +68,7 @@
     $('#p-dia').textContent = nomDia(est.dia);
     $('#p-dur').textContent = `${c.dur} min`;
     $('#p-precio').textContent = `${c.precio} €`;
-    const res = `${t(c.nombre)}, ${nomDia(est.dia).toLowerCase()}, ${hhmm(est.hora)}. ${t('Pista')} ${l[0]}.`;
-    $('#p-res').textContent = res;
-    $('#p-wa').href = 'https://wa.me/?text=' + encodeURIComponent(`${t('¿Jugamos?')} ${res}`);
+    $('#p-res').textContent = `${t(c.nombre)}, ${nomDia(est.dia).toLowerCase()}, ${hhmm(est.hora)}. ${t('Pista')} ${l[0]}.`;
     $('#p-lista').hidden = true; $('#p-reserva').hidden = false;
   };
   const pProx = () => {
@@ -108,7 +106,12 @@
   /* ---------- Pelota: mantener pulsada para confirmar ---------- */
   const bola = $('#bola'); let t0 = 0, raf = 0;
   const suelta = () => { cancelAnimationFrame(raf); raf = 0; bola.classList.remove('on'); bola.style.setProperty('--p', 0); };
-  const confirma = () => { suelta(); $('#p-reserva').hidden = true; $('#p-lista').hidden = false; $('#p-ok').focus({ preventScroll: true }); };
+  const pago = PAGO({
+    $, $$, t, loc, hhmm,
+    pedido: () => { const c = CLUB[est.dep]; return { pista: `${t(c.nombre)}, ${t('Pista').toLowerCase()} ${libres(est.dep, est.dia, est.hora)[0]}`, dia: nomDia(est.dia), hora: est.hora, dur: c.dur, precio: c.precio, semilla: est.hora / 30 * 7 + fecha(est.dia).getDate() * 5 + (est.dep === 'padel' ? 11 : 0) }; },
+    alPagar: () => { $('#p-reserva').hidden = true; $('#p-lista').hidden = false; }
+  });
+  const confirma = () => { suelta(); pago.abre(); };
   const paso = now => { const p = Math.min(1, Math.max(0, (now - t0) / 900)); bola.style.setProperty('--p', p); if (p < 1) raf = requestAnimationFrame(paso); else confirma(); };
   const aprieta = () => { if (raf) return; bola.classList.add('on'); t0 = performance.now(); raf = requestAnimationFrame(paso); };
   bola.addEventListener('pointerdown', aprieta);
