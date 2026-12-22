@@ -46,5 +46,5 @@ window.PT = {
   '¿Guardáis mis datos?': 'Guardam os meus dados?', 'Esta demo no guarda nada tuyo ni usa cookies. Solo recuerda el idioma en tu navegador. Las letras se cargan desde Google.': 'Esta demo não guarda nada teu nem usa cookies. Só lembra o idioma no teu navegador. As letras são carregadas da Google.',
   '¿Tienes un club?': 'Tens um clube?', 'Esta web puede ser la tuya.': 'Este site pode ser o teu.',
   'Volea Factory no existe: nombre, personas, horarios y precios son inventados, y las fotos están generadas. En tu versión irán tus pistas, tu equipo, tu mapa y tu teléfono.': 'A Volea Factory não existe: nome, pessoas, horários e preços são inventados, e as fotos foram geradas. Na tua versão entram os teus campos, a tua equipa, o teu mapa e o teu telefone.',
-  'Diseño y desarrollo: Franco Brito': 'Design e desenvolvimento: Franco Brito'
+  '© 2026 Franco Brito. Diseño y código protegidos, prohibida su copia.': '© 2026 Franco Brito. Design e código protegidos, cópia proibida.'
 };
