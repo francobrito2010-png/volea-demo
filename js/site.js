@@ -1,4 +1,4 @@
-/* Volea — demo de Franco Brito. Datos de ejemplo: cámbialos aquí. */
+/* Volea Factory — demo de Franco Brito. Datos de ejemplo: cámbialos aquí. */
 (() => {
   const CLUB = {
     tenis: { nombre: 'Tenis', pistas: 4, dur: 60, precio: 16, inicio: 8 * 60 },
@@ -102,7 +102,7 @@
     $$('[data-ta]').forEach(e => { e.dataset.esa ??= e.alt; e.alt = t(e.dataset.esa); });
     const b = $('#idioma'); b.textContent = lang === 'pt' ? 'ES' : 'PT'; b.lang = lang === 'pt' ? 'es' : 'pt';
     b.setAttribute('aria-label', lang === 'pt' ? 'Cambiar a español' : 'Mudar para português');
-    document.title = t('Volea — Club de tenis y pádel');
+    document.title = t('Volea Factory — Club de tenis y pádel');
   };
 
   /* ---------- Pelota: mantener pulsada para confirmar ---------- */

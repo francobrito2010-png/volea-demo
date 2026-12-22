@@ -128,7 +128,7 @@ body[data-dep="tenis"] [data-deporte="tenis"], body[data-dep="padel"] [data-depo
 /* Pie */
 .pie { background: #0d0d0d; border-radius: 56px 56px 0 0; padding: 12vh 0 70px; overflow: hidden; }
 .pie__g { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; }
-.pie__marca { font-size: 33vw; line-height: .8; font-weight: 300; letter-spacing: -.07em; margin: 8vh 0 30px -.05em; color: #1d1d1d; }
+.pie__marca { white-space: nowrap; font-size: 16.5vw; line-height: .8; font-weight: 300; letter-spacing: -.07em; margin: 8vh 0 30px -.05em; color: #1d1d1d; }
 
 .barra { display: none; }
 .sello { position: fixed; z-index: 15; right: 16px; bottom: 14px; padding: 7px 13px; border-radius: 99px; font-size: .75rem; background: rgba(20,20,20,.82); color: #fff; pointer-events: none; }
